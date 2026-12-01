@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="utf-8"?>
+<extension version="3.10" type="plugin" group="system" method="upgrade">
+    <name>plg_system_aicontext</name>
+    <author>web-eau.net</author>
+    <creationDate>2026-12</creationDate>
+    <copyright>(C) 2026 web-eau.net</copyright>
+    <license>GNU General Public License version 2 or later; see LICENSE.txt</license>
+    <authorUrl>https://web-eau.net</authorUrl>
+    <version>1.1.1</version>
+    <description>PLG_SYSTEM_AICONTEXT_XML_DESCRIPTION</description>
+    <files>
+        <filename plugin="aicontext">aicontext.php</filename>
+        <folder>fields</folder>
+        <folder>helper</folder>
+    </files>
+    <languages folder="language">
+        <language tag="en-GB">en-GB/en-GB.plg_system_aicontext.ini</language>
+        <language tag="en-GB">en-GB/en-GB.plg_system_aicontext.sys.ini</language>
+        <language tag="fr-FR">fr-FR/fr-FR.plg_system_aicontext.ini</language>
+        <language tag="fr-FR">fr-FR/fr-FR.plg_system_aicontext.sys.ini</language>
+    </languages>
+    <config>
+        <fields name="params">
+            <fieldset name="basic" addfieldpath="/plugins/system/aicontext/fields">
+                <field name="generate" type="generatebutton" label="PLG_SYSTEM_AICONTEXT_GENERATE_LABEL" />
+                <field name="spacer1" type="spacer" hr="true" />
+                <field name="include_server" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_SERVER">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="include_dbprefix" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_DBPREFIX" showon="include_server:1">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="include_templates" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_TEMPLATES">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="include_overrides" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_OVERRIDES" showon="include_templates:1">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="include_extensions" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_EXTENSIONS">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="hide_core" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_HIDE_CORE" showon="include_extensions:1">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="include_fields" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_FIELDS">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="include_menus" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_MENUS">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="include_tables" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_TABLES">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="include_migration" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_MIGRATION" description="PLG_SYSTEM_AICONTEXT_INCLUDE_MIGRATION_DESC">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="include_files" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_FILES">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="include_htaccess" type="radio" class="btn-group btn-group-yesno" default="1" label="PLG_SYSTEM_AICONTEXT_INCLUDE_HTACCESS" description="PLG_SYSTEM_AICONTEXT_INCLUDE_HTACCESS_DESC" showon="include_files:1">
+                    <option value="0">JNO</option>
+                    <option value="1">JYES</option>
+                </field>
+                <field name="conventions" type="textarea" rows="10" filter="raw" label="PLG_SYSTEM_AICONTEXT_CONVENTIONS" description="PLG_SYSTEM_AICONTEXT_CONVENTIONS_DESC" hint="PLG_SYSTEM_AICONTEXT_CONVENTIONS_HINT" />
+            </fieldset>
+        </fields>
+    </config>
+    <updateservers>
+        <server type="extension" priority="1" name="AI Context (web-eau.net)">https://raw.githubusercontent.com/web-eau-net/plg_system_aicontext/main/updates.xml</server>
+    </updateservers>
+</extension>
